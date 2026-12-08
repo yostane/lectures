@@ -101,7 +101,7 @@ Plus précisément, on va utiliser un simulateur de cette carte proposé par [wo
 - [Ecran SSD 1306](https://wokwi.com/projects/423777577384768513)
 - [Contrôle d'une LED avec MQTT](https://wokwi.com/projects/421884645656923137)
 
-### Pratique: connexion à un broker MQTT en SSL/TLS
+### Astuce: connexion à un broker MQTT en SSL/TLS
 
 ??? "Connexion à un serveur MQTT en SSL/TLS"
 
