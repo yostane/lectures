@@ -33,7 +33,7 @@ Quelques brokers cloud MQTT gratuits : [EMQX](https://www.emqx.com/en/cloud), [c
 
 Nous allons créer une webapp qui se connecte au broker MQTT et qui peut envoyer un message et en recevoir sur le topic `"test"`.
 
-- Créer une application vanilla avec Vite : `npm create vite`
+- Créer une application Vanilla avec Vite : `npm create vite`
 - Installer la librairie du client MQTT : `npm install mqtt`
 - Ajouter un fichier `.env` qui contient l'URL de connexion. `VITE_MQTT_URL="wss://[identifiant]:[mdp]@[url_du_broker]:8884/mqtt"`
 - Ajouter le contenu suivant dans le fichier `main.js` :
