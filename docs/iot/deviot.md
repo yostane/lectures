@@ -3,7 +3,7 @@
 Voici les éléments que l'on va utiliser :
 
 - **Capteurs et actionneurs** : on va utiliser une carte de développement munie de WiFi comme le ESP32-DevKitC V4.
-    Celle-ci sera reliée à de capteurs et d'actionneurs.
+  Celle-ci sera reliée à de capteurs et d'actionneurs.
 - **Passerelle** : on va utiliser un serveur MQTT pour échanger des messages entre les capteurs et l'application.
 - **Application** : on va développer une application web pour visualiser les données et envoyer des commandes.
 
@@ -20,9 +20,9 @@ graph LR
     D[Client 4] <-->|sub topic1| E
 ```
 
-Quelques brokers MQTT gratuits : [shiftr.io/cloud](https://www.shiftr.io/cloud/), [cloudamqp](https://www.cloudamqp.com/plans.html#rmq), [hivemq](https://www.hivemq.com/pricing/), [flespi](https://flespi.com/pricing).
+Quelques brokers cloud MQTT gratuits : [EMQX](https://www.emqx.com/en/cloud), [cloudamqp](https://www.cloudamqp.com/plans.html#rmq), [flespi](https://flespi.com/pricing), [shiftr.io/cloud](https://www.shiftr.io/cloud/) (ne propose plus la création de compte).
 
-- Créer un compte gratuit sur un des brokers MQTT ci-dessus. On prendra [hivemq](https://www.hivemq.com) pour cet exemple.
+- Créer un compte gratuit sur un des brokers MQTT ci-dessus.
 - Déployer une nouvelles instance de broker MQTT.
 - Configurer un nouvel utilisateur et un mot de passe pour se connecter au broker.
 - Tester le broker depuis le client web intégré ou depuis [mqttx](https://mqttx.app/).
@@ -84,12 +84,13 @@ Plus précisément, on va utiliser un simulateur de cette carte proposé par [wo
 - Ouvrir la page [wokwi.com/micropython](https://wokwi.com/micropython) et explorer quelques exemples de projets pour comprendre comment ça marche.
 - Si on souhaite démarrer un nouveau projet, [des modèles sont disponibles ici](https://docs.wokwi.com/guides/esp32#micropython)
 - [umqtt.simple](https://mpython.readthedocs.io/en/v2.2.1/library/mPython/umqtt.simple.html) est la librairie MQTT pour MicroPython.
+- ⚠️ Penser à bien vérifier les pins réservés. [Cette page](https://pinouthub.com/esp32-dev-kit-v1/) propose un tableau des pins et de leurs fonctions. Vous pouvez utiliser les pins dont la colonne **Safe to Use?** indique **Yes**.
 
 ### Quelques projets
 
 - [ESP32 + LED](https://wokwi.com/projects/421877878949366785)
 - [ESP32 + DHT22](https://wokwi.com/projects/421878757422340097)
-- [LED + Bouton](https://wokwi.com/projects/423777988322853889)
+- [LED + Bouton](https://wokwi.com/projects/423777988322853889). Attention aux pins utilisées sur la carte de type raspberry pi pico qui ne sont pas forcément compatibles avec l'ESP32.
 - [Ecran SSD 1306](https://wokwi.com/projects/423777577384768513)
 - [Contrôle d'une LED avec MQTT](https://wokwi.com/projects/421884645656923137)
 
@@ -110,16 +111,34 @@ Plus précisément, on va utiliser un simulateur de cette carte proposé par [wo
     - Tester la connexion avec la carte : `esptool flash-id`
     - Réinitialiser la carte : `esptool erase-flash`
     - Flasher le firmware : `esptool write-flash 0x1000 fichier_firmware.bin`
-- Utiliser un IDE comme [mu Editor](https://codewith.mu/) ou Thonny pour écrire et exécuter le code MicroPython. Nous allons utiliser Mu pour cet exemple.
-    - Connecter la carte à l'ordinateur via un câble USB.
-    - Ouvrir le panneau fichier
-- Installer des librairies et copier des fichiers sur l'ESP32 avec [`mpremote`](https://docs.micropython.org/en/latest/reference/mpremote.html)
-    - Installer `mpremote` : `pip install mpremote` ou sur macOS: `brew install mpremote`
-    - Brancher l'ESP32 à l'ordinateur et fermer toute application l'utilisant (comme Mu)
-    - Ouvrir un terminal classique (pas le REPL).
+- Nous pouvons tester de charger un premier programme (fichier nommé _main.py_) sur l'ESP32 avec `mpremote`.
+    - Dans votre poste de travail, créer un fichier nommé _main.py_ contenant votre code MicroPython. Voici un exemple de code pour faire clignoter une LED connectée au pin 15 :
+
+        ```py
+        from machine import Pin
+        from utime import sleep
+
+        print("Hello, ESP32!")
+
+        led = Pin(15, Pin.OUT)
+        while True:
+            led.on()
+            sleep(0.5)
+            led.off()
+            sleep(0.5)
+        ```
+
+    - Installer [`mpremote`](https://docs.micropython.org/en/latest/reference/mpremote.html) : `pip install mpremote` ou sur macOS: `brew install mpremote`
     - Vérifier que le port série est bien connecté : `mpremote connect list`
-    - Installer une librairie avec [`mpremote mip`](https://docs.micropython.org/en/latest/reference/mpremote.html#mpremote-command-mip) : `mpremote mip install ssd1306`
-    - Copier un fichier : `mpremote fs cp fichierlocal :destination`. Exemple: `mpremote fs cp main.py :main.py`
+    - Copier un fichier : `mpremote fs cp fichierlocal :destination`. En l'occurrence, pour copier le fichier _main.py_ : `mpremote fs cp main.py :main.py`
+    - Lancer la commande `mpremote` pour vous mettre en mode REPL sur le port série de l'ESP32.
+        - Dans ce mode, CTRL+C puis CTRL+D permet de redémarrer l'ESP32 pour exécuter le nouveau programme et afficher la sortie sur le terminal. Vous devriez ainsi voir **Hello, ESP32!** s'afficher sur le terminal après le redémarrage.
+        - Pour quitter le mode d'affichage de la sortie, utiliser CTRL+X.
+
+- Il est possible d'installer des librairies dans l'ESP32 avec [`mpremote mip`](https://docs.micropython.org/en/latest/reference/mpremote.html#mpremote-command-mip).
+    - Par exemple, pour installer la librairie de l'écran `ssd1306` : `mpremote mip install ssd1306`
+- Certains IDE comme [Thonny](https://thonny.org/) proposent un suuport des commandes `esptool` et `mpremote` pour interagir avec l'ESP32 directement depuis l'IDE.
+    - [Ce guide montre comment utiliser MicroPython + ESP32 avec Thonny](https://randomnerdtutorials.com/getting-started-thonny-micropython-python-ide-esp32-esp8266/)
 
 ## Cartes de développement alternatives
 
