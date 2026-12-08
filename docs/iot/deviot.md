@@ -20,7 +20,14 @@ graph LR
     D[Client 4] <-->|sub topic1| E
 ```
 
-Quelques brokers cloud MQTT gratuits : [EMQX](https://www.emqx.com/en/cloud), [cloudamqp](https://www.cloudamqp.com/plans.html#rmq), [flespi](https://flespi.com/pricing), [shiftr.io/cloud](https://www.shiftr.io/cloud/) (ne propose plus la création de compte).
+Quelques brokers cloud MQTT gratuits qui proposent d'instancier un broker sur le cloud gratuitement et d'y associer des identifiants personnels.
+
+- [EMQX](https://www.emqx.com/en/cloud)
+- [cloudamqp](https://www.cloudamqp.com/plans.html#rmq)
+- [flespi](https://flespi.com/pricing)
+- [shiftr.io/cloud](https://www.shiftr.io/cloud/) (ne propose plus la création de compte).
+
+**Exercice:**
 
 - Créer un compte gratuit sur un des brokers MQTT ci-dessus.
 - Déployer une nouvelles instance de broker MQTT.
