@@ -98,7 +98,8 @@ Plus précisément, on va utiliser un simulateur de cette carte proposé par [wo
 - [ESP32 + LED](https://wokwi.com/projects/421877878949366785)
 - [ESP32 + DHT22](https://wokwi.com/projects/421878757422340097)
 - [LED + Bouton](https://wokwi.com/projects/423777988322853889). Attention aux pins utilisées sur la carte de type raspberry pi pico qui ne sont pas forcément compatibles avec l'ESP32.
-- [Ecran SSD 1306](https://wokwi.com/projects/423777577384768513)
+- [Ecran SSD 1306](https://wokwi.com/projects/423777577384768513).
+- [Capteur PIR](https://wokwi.com/projects/483125416016496641). ([documentation technique](https://components101.com/sensors/hc-sr501-pir-sensor))
 - [Contrôle d'une LED avec MQTT](https://wokwi.com/projects/421884645656923137)
 
 ### Astuce: connexion à un broker MQTT en SSL/TLS
