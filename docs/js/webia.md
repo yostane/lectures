@@ -62,7 +62,7 @@ Pour les serveur et les applications web générées côté serveur, la clé d'A
 Comme il existe plusieurs fournisseurs de LLM qui n'ont pas forcément la même API, il est recommandé d'utiliser une librairie qui abstrait ces différences.
 Pour ce faire, nous allons utiliser [langchain.js](https://js.langchain.com/) dans cette partie.
 Cette libraire supporte plusieurs fournisseurs de LLM et offre une API unifiée ainsi que des fonctionnalités supplémentaires.
-Pour compléter, nous allons prendre une API gratuite parmi celles [proposées ici](https://github.com/cheahjs/free-llm-api-resources/blob/main/README.md)
+Pour compléter, nous allons prendre une API gratuite parmi celles [proposées ici](https://github.com/mnfst/awesome-free-llm-apis)
 
 -   `bun init` puis ouvrir le dossier et faire un `bun install`
 -   Ajouter un fichier `.env` qui contient votre clé d'API (bun lit nativement les dotenv sans rien faire de notre côté)
